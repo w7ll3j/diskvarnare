@@ -1,0 +1,23 @@
+[project]
+name = "diskvarnare"
+version = "0.1.0"
+description = "Visar ledigt utrymme och varnar om det är lågt, på vald disk i Windows (C: som standard)"
+readme = "README.md"
+authors = [
+    { name = "w7ll3j", email = "323152580+w7ll3j@users.noreply.github.com" }
+]
+requires-python = ">=3.15"
+dependencies = []
+
+[project.scripts]
+diskvarnare = "diskvarnare:main"
+
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "ruff>=0.17.8",
+]
