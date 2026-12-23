@@ -1,7 +1,7 @@
 [project]
 name = "diskvarnare"
 version = "0.1.0"
-description = "Visar ledigt utrymme och varnar om det är lågt, på vald disk i Windows (C: som standard)"
+description = "Visar ledigt utrymme på en vald disk eller alla hittade diskar i Windows."
 readme = "README.md"
 authors = [
     { name = "w7ll3j", email = "323152580+w7ll3j@users.noreply.github.com" }
