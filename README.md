@@ -1,6 +1,6 @@
 # diskvarnare
 
-Visar ledigt utrymme på vald disk i Windows och varnar med en ruta när det är mindre än 40 GiB.
+Kontrollerar en vald disk eller alla diskar i Windows och varnar med en ruta när mindre än 5 % är ledigt.
 
 ## Installation
 
@@ -15,20 +15,22 @@ uv tool install .
 ## Användning
 
 ```powershell
-diskvarnare      # kontrollerar C:
-diskvarnare D    # kontrollerar D:
+diskvarnare      # kontrollerar alla diskar
+diskvarnare D    # kontrollerar bara D:
 ```
 
 Exempel på utskrift:
 
 ```text
-Ledigt diskutrymme: 152.0 GiB (32.0%)
-OK: Diskutrymmet underskrider inte gränsen.
+Ledigt diskutrymme i C: 152.0 GiB (32.0%)
+OK: Diskutrymmet underskrider inte gränsen (5.0%).
+Ledigt diskutrymme i D: 20.0 GiB (2.1%)
+VARNING: Diskutrymmet underskrider gränsen (5.0%). Kontrollera och rensa.
 ```
 
 ## Automatisk körning
 
-Kontrollera C: en gång i timmen med Schemaläggaren i Windows:
+Kontrollera alla diskar en gång i timmen med Schemaläggaren i Windows:
 
 1. Öppna **Schemaläggaren** och välj **Skapa aktivitet**.
 2. **Allmänt:** namnge den `Diskvarnare` och välj **Kör endast när användaren är inloggad**.
@@ -40,14 +42,17 @@ Kontrollera C: en gång i timmen med Schemaläggaren i Windows:
 
 | Kod | Betydelse |
 |---|---|
-| 0 | Utrymmet underskrider inte gränsen |
-| 1 | Disken finns inte |
+| 0 | Ingen disk underskrider gränsen |
+| 1 | Den valda disken finns inte |
 | 2 | Felaktiga argument |
-| 3 | Utrymmet underskrider gränsen |
+| 3 | Minst en disk underskrider gränsen |
+| 4 | Minst en disk kunde inte läsas |
+
+Om en disk underskrider gränsen och en annan inte kan läsas blir koden 3.
 
 ## Antaganden
 
-- Rutan syns bara när du är inloggad.
+- Nästa disk kontrolleras först när varningsrutan har stängts.
 - Ett konsolfönster kan blinka till vid schemalagd körning.
 - På batteri kan Schemaläggaren låta bli att starta jobbet.
 - Utforskaren i Windows skriver "GB" för den enhet som här kallas GiB.
