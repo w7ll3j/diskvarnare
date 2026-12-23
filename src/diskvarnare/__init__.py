@@ -4,10 +4,11 @@ Varnar när utrymmet underskrider gränsen GRANS_GIB.
 """
 
 import argparse
+import ctypes
 import shutil
 import sys
 
-GRANS_GIB: int = 40
+GRANS_GIB: int = 140
 
 
 def las_disk() -> str:
@@ -28,7 +29,7 @@ def berakna_gib(total: int, free: int) -> tuple[float, float]:
     return free / (1024**3), free / total
 
 
-def skriv_ledigt_utrymme(gib: float, andel: float) -> bool:
+def rapportera_ledigt_utrymme(gib: float, andel: float) -> bool:
     """Skriv ut ledigt utrymme och returnera False om det underskrider gränsen."""
     print(f"Ledigt diskutrymme: {gib:.1f} GiB ({andel:.1%})")
 
@@ -37,6 +38,16 @@ def skriv_ledigt_utrymme(gib: float, andel: float) -> bool:
         return False
     print("OK: Diskutrymmet underskrider inte gränsen.")
     return True
+
+
+def visa_ruta(disk: str, ledigt: float) -> None:
+    """..."""
+    ctypes.windll.user32.MessageBoxW(
+        0,
+        f"Disk {disk}: har {ledigt:.1f} GiB utrymme kvar. Kontrollera och rensa.",
+        "VARNING",
+        0x30 | 0x40000,
+    )
 
 
 def main() -> None:
@@ -50,9 +61,11 @@ def main() -> None:
     try:
         anvandning = shutil.disk_usage(f"{disk}:\\")
         ledigt_gib, andel_ledigt = berakna_gib(anvandning.total, anvandning.free)
-        utrymme_over_grans = skriv_ledigt_utrymme(ledigt_gib, andel_ledigt)
+        utrymme_over_grans = rapportera_ledigt_utrymme(ledigt_gib, andel_ledigt)
         if not utrymme_over_grans:
+            visa_ruta(disk, ledigt_gib)
             sys.exit(3)
+
     except FileNotFoundError:
         print(f"Disken {disk} finns inte på datorn. Kontrollera bokstaven.")
         sys.exit(1)
